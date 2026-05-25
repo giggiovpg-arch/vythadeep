@@ -11,6 +11,8 @@
       "typedRoutes": true
     },
     "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
       "backgroundColor": "#09090B"
     },
     "ios": {
@@ -38,19 +40,6 @@
         "FOREGROUND_SERVICE",
         "FOREGROUND_SERVICE_HEALTH",
         "FOREGROUND_SERVICE_LOCATION",
-        "health",
-        "ACCESS_FINE_LOCATION",
-        "ACCESS_COARSE_LOCATION",
-        "BLUETOOTH",
-        "BLUETOOTH_ADMIN",
-        "BLUETOOTH_CONNECT",
-        "BLUETOOTH_SCAN",
-        "CAMERA",
-        "POST_NOTIFICATIONS",
-        "RECEIVE_BOOT_COMPLETED",
-        "FOREGROUND_SERVICE",
-        "FOREGROUND_SERVICE_HEALTH",
-        "FOREGROUND_SERVICE_LOCATION",
         "health"
       ]
     },
@@ -60,7 +49,24 @@
     "plugins": [
       "expo-router",
       "expo-status-bar",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-health-connect",
+        {
+          "healthConnect": {
+            "permissions": [
+              "HeartRateVariabilityRmssd",
+              "RestingHeartRate",
+              "SleepSession",
+              "ActiveCaloriesBurned",
+              "TotalCaloriesBurned",
+              "Steps",
+              "Distance",
+              "ExerciseSession"
+            ]
+          }
+        }
+      ]
     ],
     "extra": {
       "router": {},

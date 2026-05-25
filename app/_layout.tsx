@@ -15,6 +15,8 @@ import {
 import { QueryProvider } from '@/src/lib/query-provider';
 import { supabase } from '@/src/lib/supabase';
 import { useAuthStore } from '@/src/stores/auth.store';
+import { ErrorBoundary } from '@/src/design/components/ErrorBoundary';
+import { NetworkBanner } from '@/src/design/components/NetworkBanner';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -32,6 +34,7 @@ export default function RootLayout() {
         useAuthStore.getState().setSession(session);
         useAuthStore.getState().setUser(session.user);
       }
+      useAuthStore.getState().setAuthReady();
     });
 
     const { data: authListener } = supabase.auth.onAuthStateChange(
@@ -67,12 +70,23 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: '#09090B' }}>
       <QueryProvider>
-        <StatusBar style="light" />
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="index" />
-          <Stack.Screen name="(app)" />
-          <Stack.Screen name="(auth)" />
-        </Stack>
+        <ErrorBoundary>
+          <StatusBar style="light" />
+          <NetworkBanner />
+          <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="index" />
+            <Stack.Screen name="(app)" />
+            <Stack.Screen name="(auth)" />
+            <Stack.Screen name="recovery-timeline" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="digital-twin" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="ble-pair" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="coach" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="workout-active" options={{ presentation: 'fullScreenModal' }} />
+            <Stack.Screen name="run-active" options={{ presentation: 'fullScreenModal' }} />
+            <Stack.Screen name="template-edit" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="exercise-picker" options={{ presentation: 'modal' }} />
+          </Stack>
+        </ErrorBoundary>
       </QueryProvider>
     </GestureHandlerRootView>
   );
