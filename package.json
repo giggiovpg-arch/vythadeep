@@ -1,22 +1,53 @@
 {
   "name": "vythalab",
   "version": "1.0.0",
-  "main": "index.ts",
+  "main": "expo-router/entry",
   "dependencies": {
+    "@expo-google-fonts/inter": "^0.4.2",
+    "@gorhom/bottom-sheet": "^5.2.14",
+    "@react-native-async-storage/async-storage": "^3.1.0",
+    "@supabase/supabase-js": "^2.106.1",
+    "@tanstack/react-query": "^5.100.14",
+    "@tanstack/react-query-persist-client": "^5.100.14",
+    "babel-preset-expo": "~56.0.0",
     "expo": "~56.0.4",
+    "expo-constants": "~56.0.15",
+    "expo-font": "~56.0.5",
+    "expo-linking": "~56.0.11",
+    "expo-router": "~56.2.6",
+    "expo-splash-screen": "^56.0.10",
     "expo-status-bar": "~56.0.4",
-    "react": "19.2.3",
-    "react-native": "0.85.3"
+    "expo-updates": "~56.0.16",
+    "moti": "^0.30.0",
+    "nativewind": "^4.2.4",
+    "react": "^19.2.6",
+    "react-native": "0.85.3",
+    "react-native-gesture-handler": "^2.31.2",
+    "react-native-gifted-charts": "^1.4.77",
+    "react-native-linear-gradient": "^2.8.3",
+    "react-native-reanimated": "^4.3.1",
+    "react-native-svg": "^15.15.5",
+    "react-native-url-polyfill": "^3.0.0",
+    "react-native-worklets": "0.8.3",
+    "tailwindcss": "^3.4.19",
+    "zustand": "^5.0.13"
   },
   "devDependencies": {
     "@types/react": "~19.2.2",
+    "eslint": "^10.4.0",
+    "eslint-config-expo": "^56.0.4",
+    "prettier": "^3.8.3",
     "typescript": "~6.0.3"
   },
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "lint": "eslint . --ext .ts,.tsx",
+    "format": "prettier --write \"**/*.{ts,tsx,json}\"",
+    "update:dev": "eas update --branch development --message 'Dev update'",
+    "update:prod": "eas update --branch production --message 'Production update'"
   },
   "private": true
 }
